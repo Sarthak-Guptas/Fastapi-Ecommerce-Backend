@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Your Cart</h2>
+
+  <!-- Cart Form -->
+  <form id="cartForm" method="post" action="/cart-ui">
+    <div class="mb-3">
+      <label for="product_id" class="form-label">Product ID</label>
+      <input 
+        type="number" 
+        class="form-control" 
+        id="product_id" 
+        name="product_id" 
+        required
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="quantity" class="form-label">Quantity</label>
+      <input 
+        type="number" 
+        class="form-control" 
+        id="quantity" 
+        name="quantity" 
+        value="1" 
+        min="1" 
+        required
+      >
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add to Cart</button>
+  </form>
+
+  <hr>
+
+  <!-- Display Current Cart Items -->
+  <h3>Cart Items</h3>
+  {% if cart_items %}
+    <ul class="list-group">
+      {% for cart, product in cart_items %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          {{ product.name }} (x{{ cart.quantity }})
+          <span class="badge bg-success">
+            ${{ product.price * cart.quantity }}
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No items in your cart yet.</p>
+  {% endif %}
+{% endblock %}
+
